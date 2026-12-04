@@ -34,7 +34,7 @@ return [
     'Remember browser option amount of days' => 'Número de días que se recuerda un navegador',
     'Remember this browser for {0} days' => 'Recuerda este navegador durante {0} días',
     'Request new code' => 'Solicitar nuevo código',
-    'Reset' => 'Borrar',
+    'Reset' => 'Restablecer',
     'Secret:' => 'Secreto:',
     'This module is disabled because no drivers are selected, however users from the enforced groups always fallback to {defaultDriverName} driver by default.' => 'Este módulo está deshabilitado porque no se seleccionan controladores; sin embargo, los usuarios de los grupos obligados siempre recurren al controlador {defaultDriverName} de forma predeterminada.',
     'Time based: Yes' => 'Basado en tiempo: sí',

@@ -6,7 +6,7 @@ return [
     'Email' => 'Email',
     'General' => 'Geral',
     'Log out' => 'Sair',
-    'Reset' => 'Recomeçar',
+    'Reset' => 'Repor',
     'User' => 'Utilizador',
     'Users' => 'Utilizadores',
     '"{network}" is not a valid IP address or network.' => '',

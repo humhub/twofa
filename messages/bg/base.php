@@ -29,7 +29,7 @@ return [
     'Please <strong>do not forget</strong> to update the code in your authenticator app! If you do not do so, you will not be able to login.' => 'Моля <strong> не забравяйте </strong> да актуализирате кода в приложението си за удостоверяване! Ако не го направите, няма да можете да влезете.',
     'Please enter your verifying code.' => 'Моля, въведете вашия потвърждаващ код.',
     'Request new code' => 'Заявете нов код',
-    'Reset' => 'Нулиране',
+    'Reset' => 'Нулирай',
     'Secret:' => 'Парола:',
     'This module is disabled because no drivers are selected, however users from the enforced groups always fallback to {defaultDriverName} driver by default.' => 'Този модул е деактивиран, тъй като не са избрани драйвери, но потребителите от наложените групи винаги се връщат към драйвера {defaultDriverName} по подразбиране.',
     'Time based: Yes' => 'Въз основа на времето: Да',
