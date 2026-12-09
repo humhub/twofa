@@ -9,7 +9,7 @@
 namespace humhub\modules\twofa\controllers;
 
 use humhub\modules\admin\components\Controller;
-use humhub\modules\admin\permissions\ManageModules;
+use humhub\modules\admin\permissions\ManageSettings;
 use humhub\modules\admin\permissions\ManageUsers;
 use humhub\modules\content\models\ContentContainerSetting;
 use humhub\modules\twofa\Events;
@@ -28,7 +28,7 @@ class AdminController extends Controller
     protected function getAccessRules()
     {
         return [
-            ['permission' => ManageModules::class, 'actions' => ['index']],
+            ['permission' => ManageSettings::class, 'actions' => ['index']],
             ['permission' => ManageUsers::class, 'actions' => ['users', 'reset-user']],
         ];
     }
