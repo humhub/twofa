@@ -6,13 +6,13 @@
  */
 
 use humhub\helpers\ControllerHelper;
-use humhub\modules\admin\permissions\ManageModules;
+use humhub\modules\admin\permissions\ManageSettings;
 use humhub\modules\admin\permissions\ManageUsers;
 use humhub\widgets\bootstrap\Tabs;
 
 $tabs = [];
 
-if (Yii::$app->user->can(ManageModules::class)) {
+if (Yii::$app->user->can(ManageSettings::class)) {
     $tabs[] = [
         'label' => Yii::t('TwofaModule.base', 'General'),
         'url' => ['/twofa/admin/index'],
