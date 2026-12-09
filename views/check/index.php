@@ -28,7 +28,7 @@ $this->pageTitle = Yii::t('TwofaModule.base', 'Two-Factor Authentication');
 <div class="container" style="text-align: center;">
     <?= SiteLogo::widget(['place' => 'login']); ?><br>
     <div class="row">
-        <div id="must-change-password-form" class="card content-card animated bounceIn"
+        <div id="must-change-password-form" class="card content-card"
              style="max-width: 400px; margin: 0 auto 20px; text-align: left;">
             <div class="card-header">
                 <div class="card-title"><?= Yii::t('TwofaModule.base', '<strong>Two-factor</strong> authentication'); ?></div>

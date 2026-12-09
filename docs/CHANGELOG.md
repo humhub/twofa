@@ -6,6 +6,7 @@ Changelog
 - Enh: Cards instead of Bootstrap 3 panels of the core 1.20 (humhub/humhub#8777)
 - Enh: Compatibility with HumHub 1.20: offer "Reset two-factor authentication" in the new user table of the administration (humhub/humhub#8637)
 - Enh: `humhub\widgets\menu\MenuLink` instead of the deprecated `ui` class, Tabler icons instead of Font Awesome
+- Chg: Removed animate.css class names, which had no effect; the core 1.20 no longer loads animate.css (humhub/humhub#8899)
 
 1.4.4 (Unreleased)
 ------------------
