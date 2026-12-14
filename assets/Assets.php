@@ -21,6 +21,13 @@ class Assets extends AssetBundle
     /**
      * @inheritDoc
      */
+    public $css = [
+        'css/humhub.twofa.css',
+    ];
+
+    /**
+     * @inheritDoc
+     */
     public $js = [
         'js/humhub.twofa.js',
         'js/qrcode.min.js',

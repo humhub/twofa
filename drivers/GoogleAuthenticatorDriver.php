@@ -11,6 +11,7 @@ namespace humhub\modules\twofa\drivers;
 use humhub\modules\twofa\assets\Assets;
 use humhub\modules\twofa\helpers\TwofaHelper;
 use humhub\modules\twofa\models\CheckCode;
+use humhub\widgets\bootstrap\Link;
 use humhub\widgets\form\ActiveForm;
 use PragmaRX\Google2FA\Google2FA;
 use Yii;
@@ -86,6 +87,7 @@ class GoogleAuthenticatorDriver extends BaseDriver
             if ($this->getRecoveryCodeCount() > 0) {
                 echo '<p class="text-body-secondary">'
                     . Yii::t('TwofaModule.base', 'You can also enter one of your recovery codes if you lost access to your authenticator app.')
+                    . ' ' . Link::withAction(Yii::t('TwofaModule.base', 'Enter a recovery code'), 'twofa.useRecoveryCode')
                     . '</p>';
             }
             return;
@@ -100,6 +102,17 @@ class GoogleAuthenticatorDriver extends BaseDriver
             'columnRightClass' => 'col-lg-12',
             'codeSize' => 370,
         ]);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getCodeInputOptions(): array
+    {
+        return [
+            'data-twofa-code-length' => $this->getGoogleAuthenticator()->getOneTimePasswordLength(),
+            'data-twofa-code-inputmode' => 'numeric',
+        ];
     }
 
     /**

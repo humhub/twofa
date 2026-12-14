@@ -151,6 +151,20 @@ abstract class BaseDriver extends BaseObject
     }
 
     /**
+     * HTML attributes of the code field on the 2FA form
+     *
+     * `data-twofa-code-length` shows one box per character for a code of this length,
+     * `data-twofa-code-inputmode` sets the virtual keyboard of the boxes.
+     *
+     * @return array
+     * @since 1.5.0
+     */
+    public function getCodeInputOptions(): array
+    {
+        return [];
+    }
+
+    /**
      * Render additional user settings
      *
      * @param array Params

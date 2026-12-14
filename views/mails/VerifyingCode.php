@@ -83,7 +83,7 @@ $colorPrimary = MailStyleHelper::getColorPrimary();
                                     <!-- start text content -->
                                     <tr>
                                         <td valign="top">
-                                            <table border="0" cellspacing="0" cellpadding="0" align="left">
+                                            <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
 
                                                 <!--start space height -->
                                                 <tr>
@@ -92,18 +92,40 @@ $colorPrimary = MailStyleHelper::getColorPrimary();
                                                 <!--end space height -->
 
                                                 <tr>
-                                                    <td style="font-size: 14px; line-height: 22px; font-family: <?= MailStyleHelper::getFontFamily() ?>; color: <?= MailStyleHelper::getTextColorMain() ?>; font-weight: 300; text-align: left; ">
+                                                    <td style="font-size: 14px; line-height: 22px; font-family: <?= MailStyleHelper::getFontFamily() ?>; color: <?= MailStyleHelper::getTextColorMain() ?>; font-weight: 300; text-align: center; ">
                                                         <?= Yii::t('TwofaModule.base', 'Hello {displayName}!', ['{displayName}' => Html::encode($user->displayName)]) ?>
                                                         <br><br>
                                                         <?= Yii::t('TwofaModule.base', 'Your account is secured by a two-factor authentication system. Please use the following code to proceed.'); ?>
-                                                        <br><br>
+                                                    </td>
+                                                </tr>
 
-                                                        <strong><?= Yii::t('TwofaModule.base', 'Date and time:'); ?></strong><br/>
-                                                        <?= Yii::$app->formatter->asDatetime(time()); ?><br/>
-                                                        <br/>
+                                                <tr>
+                                                    <td height="24"></td>
+                                                </tr>
 
-                                                        <strong><?= Yii::t('TwofaModule.base', 'Code:'); ?></strong><br/>
-                                                        <div style="font-size:30px;line-height:36px;font-weight:bold;color:<?= $colorPrimary ?>"><?= $code ?></div>
+                                                <!-- start code -->
+                                                <tr>
+                                                    <td align="center">
+                                                        <table border="0" cellspacing="0" cellpadding="0" align="center">
+                                                            <tr>
+                                                                <?php // Monospace tells l, I, 1, O and 0 apart; the right padding is smaller by the letter spacing after the last character ?>
+                                                                <td style="background-color: <?= MailStyleHelper::getBackgroundColorPage() ?>; border-radius: 8px; padding: 16px 22px 16px 28px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 32px; line-height: 40px; font-weight: bold; letter-spacing: 6px; color: <?= $colorPrimary ?>; text-align: center;">
+                                                                    <?= Html::encode($code) ?>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <!-- end code -->
+
+                                                <tr>
+                                                    <td height="24"></td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td style="font-size: 13px; line-height: 20px; font-family: <?= MailStyleHelper::getFontFamily() ?>; color: <?= MailStyleHelper::getTextColorSoft() ?>; font-weight: 300; text-align: center; ">
+                                                        <?= Yii::t('TwofaModule.base', 'Date and time:'); ?>
+                                                        <?= Yii::$app->formatter->asDatetime(time()); ?>
                                                     </td>
                                                 </tr>
 
