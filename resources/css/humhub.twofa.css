@@ -1,0 +1,22 @@
+/* One box per character of the 2FA code */
+.twofa-code-boxes {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.twofa-code-boxes .form-control {
+    flex: 0 1 3rem;
+    min-width: 0;
+    height: 3.5rem;
+    padding: 0;
+    /* Mailed codes mix letters and digits: a monospace font tells l, I, 1, O and 0 apart */
+    font-family: var(--bs-font-monospace);
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* No room for the invalid icon: the red border and the message below tell the error */
+.twofa-code-boxes .form-control.is-invalid {
+    background-image: none;
+}

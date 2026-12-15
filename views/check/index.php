@@ -7,6 +7,7 @@
  */
 
 use humhub\helpers\Html;
+use humhub\modules\twofa\assets\Assets;
 use humhub\modules\twofa\drivers\BaseDriver;
 use humhub\modules\twofa\models\CheckCode;
 use humhub\widgets\bootstrap\Button;
@@ -22,6 +23,13 @@ use humhub\widgets\SiteLogo;
  */
 
 $this->pageTitle = Yii::t('TwofaModule.base', 'Two-Factor Authentication');
+
+Assets::register($this);
+$this->registerJsConfig('twofa', [
+    'text' => [
+        'code.box' => Yii::t('TwofaModule.base', 'Character {n} of {count}'),
+    ],
+]);
 
 ?>
 
@@ -43,6 +51,7 @@ $this->pageTitle = Yii::t('TwofaModule.base', 'Two-Factor Authentication');
                     'autocomplete' => 'one-time-code',
                     'autocapitalize' => 'off',
                     'spellcheck' => 'false',
+                    ...$driver->getCodeInputOptions(),
                 ]); ?>
 
                 <?php if ($rememberDays): ?>
@@ -71,10 +80,3 @@ $this->pageTitle = Yii::t('TwofaModule.base', 'Two-Factor Authentication');
         </div>
     </div>
 </div>
-
-<script <?= Html::nonce() ?>>
-    $(function () {
-        // set cursor to code field
-        $('#checkcode-code').focus();
-    });
-</script>

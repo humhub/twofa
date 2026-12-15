@@ -63,8 +63,78 @@ humhub.module('twofa', function (module, require, $) {
         }
     };
 
+    /**
+     * Shows one box per character for a short code of a fixed length.
+     * The code field stays in the form, hidden, and gets the joined value.
+     */
+    const init = function () {
+        const $input = $('#checkcode-code');
+        const length = $input.data('twofa-code-length');
+        // A longer code is typed in the field itself
+        if (!length || length > 8) {
+            $input.trigger('focus');
+            return;
+        }
+
+        const $group = $('<div class="twofa-code-boxes" role="group" aria-labelledby="checkcode-code-label">');
+        for (let i = 1; i <= length; i++) {
+            $('<input class="form-control" autocapitalize="off">').attr({
+                // Only one field offers the code, so that autofill fills it once
+                autocomplete: i === 1 ? 'one-time-code' : 'off',
+                inputmode: $input.data('twofa-code-inputmode'),
+                'aria-label': module.text('code.box').replace('{n}', i).replace('{count}', length),
+                'aria-describedby': $input.attr('aria-describedby'),
+                'aria-invalid': $input.attr('aria-invalid'),
+            }).toggleClass('is-invalid', $input.hasClass('is-invalid')).appendTo($group);
+        }
+        const $boxes = $group.children();
+
+        $('label[for="checkcode-code"]').attr('id', 'checkcode-code-label');
+        // A rejected code is typed again from the start
+        $input.val('').attr('autocomplete', 'off').addClass('d-none').before($group);
+
+        $boxes.on('input', function (evt) {
+            // The typed or pasted text replaces the box content, wherever the caret was
+            const chars = (evt.originalEvent?.data ?? this.value).replace(/\s/g, '');
+            // Pasted or autofilled: a full code fills all boxes, a longer one (recovery code) goes to the field
+            const index = chars.length === length ? 0 : $boxes.index(this);
+            if (index + chars.length > length) {
+                showField(chars);
+                return;
+            }
+
+            this.value = '';
+            $boxes.slice(index, index + chars.length).each((i, box) => {
+                box.value = chars[i];
+            });
+            $boxes.eq(Math.min(index + chars.length, length - 1)).trigger('focus');
+            $input.val($boxes.get().map(box => box.value).join(''));
+        }).on('keydown', function (evt) {
+            // Backspace at the start of a box clears the box before
+            if (evt.key === 'Backspace' && !this.selectionEnd) {
+                evt.preventDefault();
+                $(this).prev().val('').trigger('input');
+            }
+        });
+
+        $boxes.first().trigger('focus');
+    };
+
+    // Replaces the boxes with the single field, e.g. for a recovery code, which is longer
+    const showField = function (value) {
+        $('.twofa-code-boxes').remove();
+        $('#checkcode-code').val(value).attr('autocomplete', 'one-time-code').removeClass('d-none').trigger('focus');
+    };
+
+    const useRecoveryCode = function (evt) {
+        showField('');
+        evt.finish();
+    };
+
     module.export({
+        init,
         selectDriver,
         callDriverAction,
+        useRecoveryCode,
     });
 });

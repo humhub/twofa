@@ -33,6 +33,14 @@ class EmailDriver extends BaseDriver
         return parent::isActive() && $this->isValidUserEmail();
     }
 
+    /**
+     * @inheritdoc
+     */
+    public function getCodeInputOptions(): array
+    {
+        return ['data-twofa-code-length' => Yii::$app->getModule('twofa')->getCodeLength()];
+    }
+
     public function send()
     {
         if (!$this->beforeSend()) {
