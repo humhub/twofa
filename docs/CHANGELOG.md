@@ -7,7 +7,7 @@ Changelog
 - Enh: Compatibility with HumHub 1.20: offer "Reset two-factor authentication" in the new user table of the administration (humhub/humhub#8637)
 - Enh: `humhub\widgets\menu\MenuLink` instead of the deprecated `ui` class, Tabler icons instead of Font Awesome
 - Chg: Removed animate.css class names, which had no effect; the core 1.20 no longer loads animate.css (humhub/humhub#8899)
-- Enh: The code of the verification email is centered in a panel; the 2FA form shows one box per character and is sent as soon as the code is complete
+- Enh: The code of the verification email is centered in a panel; the 2FA form shows one box per character
 
 1.4.4 (Unreleased)
 ------------------
