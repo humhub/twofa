@@ -93,12 +93,9 @@ humhub.module('twofa', function (module, require, $) {
         // A rejected code is typed again from the start
         $input.val('').attr('autocomplete', 'off').addClass('d-none').before($group);
 
-        $boxes.on('focus', function () {
-            this.select();
-        }).on('input', function (evt) {
-            // A typed character replaces the box content, wherever the click put the caret
-            const typed = evt.originalEvent?.inputType === 'insertText' ? evt.originalEvent.data : this.value;
-            const chars = typed.replace(/\s/g, '');
+        $boxes.on('input', function (evt) {
+            // The typed or pasted text replaces the box content, wherever the caret was
+            const chars = (evt.originalEvent?.data ?? this.value).replace(/\s/g, '');
             // Pasted or autofilled: a full code fills all boxes, a longer one (recovery code) goes to the field
             const index = chars.length === length ? 0 : $boxes.index(this);
             if (index + chars.length > length) {
