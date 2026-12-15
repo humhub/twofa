@@ -110,8 +110,8 @@ humhub.module('twofa', function (module, require, $) {
             $boxes.eq(Math.min(index + chars.length, length - 1)).trigger('focus');
             $input.val($boxes.get().map(box => box.value).join(''));
         }).on('keydown', function (evt) {
-            // Backspace in an empty box clears the box before
-            if (evt.key === 'Backspace' && !this.value) {
+            // Backspace at the start of a box clears the box before
+            if (evt.key === 'Backspace' && !this.selectionEnd) {
                 evt.preventDefault();
                 $(this).prev().val('').trigger('input');
             }
