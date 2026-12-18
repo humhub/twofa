@@ -29,5 +29,7 @@ return [
         ['humhub\modules\admin\grid\UserActionColumn', 'afterInitActions', [Events::class, 'onUserActionColumnAfterInitActions']],
         // The user table of HumHub 1.20 (a class name as string, so it is never loaded on 1.19)
         ['humhub\modules\admin\components\UserTable', 'init', [Events::class, 'onUserTableInit']],
+        // The user detail of the user table (HumHub 1.20): "2FA: On / Off"
+        ['humhub\modules\admin\widgets\UserDetail', 'init', [Events::class, 'onUserDetailInit']],
     ],
 ];

@@ -127,13 +127,14 @@ class TwofaHelper
     }
 
     /**
-     * Get Driver setting value of current User
+     * Get Driver setting value of a User, by default the current one
      *
+     * @param User|null $user the User, null for the current one
      * @return string|null
      */
-    public static function getDriverSetting()
+    public static function getDriverSetting(?User $user = null)
     {
-        $driverClass = self::getSetting(self::USER_SETTING);
+        $driverClass = ($settings = self::getSettings($user)) ? $settings->get(self::USER_SETTING) : null;
 
         /** @var TwofaModule $module */
         $module = Yii::$app->getModule('twofa');
@@ -142,7 +143,7 @@ class TwofaHelper
             $driverClass = null;
         }
 
-        if (empty($driverClass) && self::isEnforcedUser()) {
+        if (empty($driverClass) && self::isEnforcedUser($user)) {
             return $module->getEnforcedMethod();
         }
 
@@ -181,13 +182,14 @@ class TwofaHelper
     }
 
     /**
-     * Check if at least one Group of the current User is enforced to 2fa
+     * Check if at least one Group of a User, by default the current one, is enforced to 2fa
      *
+     * @param User|null $user the User, null for the current one
      * @return bool
      */
-    public static function isEnforcedUser()
+    public static function isEnforcedUser(?User $user = null)
     {
-        if (Yii::$app->user->isGuest) {
+        if ($user === null && Yii::$app->user->isGuest) {
             return false;
         }
 
@@ -200,7 +202,7 @@ class TwofaHelper
         }
 
         /** @var User $user */
-        $user = Yii::$app->user->getIdentity();
+        $user ??= Yii::$app->user->getIdentity();
 
         return $user->getGroups()->where(['in', 'id', $enforcedGroups])->exists();
     }
