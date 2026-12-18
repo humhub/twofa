@@ -7,6 +7,7 @@ Changelog
 - Enh: Compatibility with HumHub 1.20: offer "Reset two-factor authentication" in the new user table of the administration (humhub/humhub#8637)
 - Enh: `humhub\widgets\menu\MenuLink` instead of the deprecated `ui` class, Tabler icons instead of Font Awesome
 - Chg: Removed animate.css class names, which had no effect; the core 1.20 no longer loads animate.css (humhub/humhub#8899)
+- Enh: "2FA: On / Off" in a user's detail of the administration's user table, after the username (humhub/humhub#8858)
 
 1.4.4 (Unreleased)
 ------------------

@@ -21,6 +21,8 @@ use humhub\modules\user\events\UserEvent;
 use humhub\modules\user\models\User;
 use humhub\modules\user\widgets\AccountMenu;
 use humhub\modules\user\widgets\AccountSettingsMenu;
+use humhub\widgets\bootstrap\Badge;
+use humhub\widgets\DataTableRecordDetail;
 use humhub\widgets\menu\MenuLink;
 use Yii;
 use yii\helpers\Url;
@@ -210,6 +212,23 @@ class Events
             visible: static fn(User $user) => $user->status != User::STATUS_SOFT_DELETED && self::canResetUser($user),
             sortOrder: 150,
         ));
+    }
+
+    /**
+     * Adds "2FA: On / Off" after the username to a user's detail in the administration's user
+     * table (HumHub 1.20, `humhub\modules\admin\widgets\UserDetail`): on when the user set up
+     * an enabled method or is in a group 2FA is enforced for.
+     */
+    public static function onUserDetailInit($event): void
+    {
+        /** @var \humhub\modules\admin\widgets\UserDetail $detail */
+        $detail = $event->sender;
+        $detail->facts = DataTableRecordDetail::insertAfter($detail->facts, 'username', ['twofa' => [
+            'label' => Yii::t('TwofaModule.base', '2FA'),
+            'html' => (string)(empty(TwofaHelper::getDriverSetting($detail->user))
+                ? Badge::neutral(Yii::t('TwofaModule.base', 'Off'))
+                : Badge::success(Yii::t('TwofaModule.base', 'On'))),
+        ]]);
     }
 
     public static function canResetUser(User $user): bool
