@@ -29,7 +29,13 @@ class UserDetailFactTest extends HumHubDbTestCase
 
         $this->assertSame(array_search('username', $keys, true) + 1, array_search('twofa', $keys, true));
         $this->assertSame('2FA', $widget->facts['twofa']['label']);
-        $this->assertMatchesRegularExpression('/<dt>Username<\/dt>.*<dt>2FA<\/dt>.*<dt>Language<\/dt>/s', $widget->run());
+        // In the "Account" part, after the username while the Username column is hidden
+        $widget->columns = ['name'];
+        $this->assertMatchesRegularExpression('/<h5>Account<\/h5>.*<dt>Username<\/dt>.*<dt>2FA<\/dt>/s', $widget->run());
+        // Still there while the username is a column: 2FA is none
+        $widget->columns = ['name', 'username'];
+        $this->assertMatchesRegularExpression('/<h5>Account<\/h5>.*<dt>2FA<\/dt>/s', $widget->run());
+        $this->assertStringNotContainsString('<dt>Username</dt>', $widget->run());
     }
 
     public function testOffWithoutAMethodAndOnWithOne()

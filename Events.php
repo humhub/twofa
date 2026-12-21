@@ -225,6 +225,8 @@ class Events
         $detail = $event->sender;
         $detail->facts = DataTableRecordDetail::insertAfter($detail->facts, 'username', ['twofa' => [
             'label' => Yii::t('TwofaModule.base', '2FA'),
+            // In the account's part, also when another module removed the username
+            'section' => 'account',
             'html' => (string)(empty(TwofaHelper::getDriverSetting($detail->user))
                 ? Badge::neutral(Yii::t('TwofaModule.base', 'Off'))
                 : Badge::success(Yii::t('TwofaModule.base', 'On'))),
