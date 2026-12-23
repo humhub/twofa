@@ -45,13 +45,13 @@ class UserDetailFactTest extends HumHubDbTestCase
 
         $html = UserDetail::widget(['user' => $user]);
         $this->assertStringContainsString('<dt>2FA</dt>', $html);
-        $this->assertMatchesRegularExpression(self::fact('class="badge">Off'), $html);
+        $this->assertMatchesRegularExpression(self::fact('badge', 'Off'), $html);
 
         TwofaHelper::getSettings($user)->set(TwofaHelper::USER_SETTING, EmailDriver::class);
         Yii::$app->getModule('user')->settings->flushContentContainer($user);
 
         $html = UserDetail::widget(['user' => $user]);
-        $this->assertMatchesRegularExpression(self::fact('class="badge-success badge">On'), $html);
+        $this->assertMatchesRegularExpression(self::fact('badge badge-success', 'On'), $html);
     }
 
     public function testOnForAUserOfAnEnforcedGroup()
@@ -60,14 +60,17 @@ class UserDetailFactTest extends HumHubDbTestCase
 
         // The administrators' group is enforced by default
         $html = UserDetail::widget(['user' => User::findOne(['username' => 'Admin'])]);
-        $this->assertMatchesRegularExpression(self::fact('class="badge-success badge">On'), $html);
+        $this->assertMatchesRegularExpression(self::fact('badge badge-success', 'On'), $html);
     }
 
     /**
      * The 2FA fact's value: a badge
      */
-    private static function fact(string $badge): string
+    /**
+     * The 2FA fact's badge, with these classes and text, whatever wraps it
+     */
+    private static function fact(string $classes, string $text): string
     {
-        return '/<dt>2FA<\/dt>\s*<dd><span class="data-table-record-value is-html"><span id="[^"]+" ' . preg_quote($badge, '/') . '<\/span>/';
+        return '/<dt>2FA<\/dt>\s*<dd>(?:(?!<\/dd>).)*<span class="' . preg_quote($classes, '/') . '">' . preg_quote($text, '/') . '<\/span>/s';
     }
 }

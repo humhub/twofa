@@ -21,7 +21,6 @@ use humhub\modules\user\events\UserEvent;
 use humhub\modules\user\models\User;
 use humhub\modules\user\widgets\AccountMenu;
 use humhub\modules\user\widgets\AccountSettingsMenu;
-use humhub\widgets\bootstrap\Badge;
 use humhub\widgets\DataTableRecordDetail;
 use humhub\widgets\menu\MenuLink;
 use Yii;
@@ -227,9 +226,9 @@ class Events
             'label' => Yii::t('TwofaModule.base', '2FA'),
             // In the account's part, also when another module removed the username
             'section' => 'account',
-            'html' => (string)(empty(TwofaHelper::getDriverSetting($detail->user))
-                ? Badge::neutral(Yii::t('TwofaModule.base', 'Off'))
-                : Badge::success(Yii::t('TwofaModule.base', 'On'))),
+            'badge' => empty(TwofaHelper::getDriverSetting($detail->user))
+                ? ['text' => Yii::t('TwofaModule.base', 'Off')]
+                : ['text' => Yii::t('TwofaModule.base', 'On'), 'tone' => 'success'],
         ]]);
     }
 
