@@ -103,7 +103,7 @@ class Config extends Model
      */
     public function validateEnforcedMethod($attribute)
     {
-        if (!empty($this->enabledDrivers) && !in_array($this->$attribute, (array)$this->enabledDrivers, true)) {
+        if (!empty($this->enabledDrivers) && !in_array($this->{$attribute}, (array)$this->enabledDrivers, true)) {
             $this->addError($attribute, Yii::t('TwofaModule.base', 'The default method for the mandatory groups must be one of the enabled methods.'));
         }
     }

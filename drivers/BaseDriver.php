@@ -232,7 +232,7 @@ abstract class BaseDriver extends BaseObject
             return;
         }
 
-        return $this->$methodName($params);
+        return $this->{$methodName}($params);
     }
 
     /**
